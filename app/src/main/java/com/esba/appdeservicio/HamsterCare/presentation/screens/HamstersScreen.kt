@@ -7,6 +7,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import com.esba.appdeservicio.HamsterCare.presentation.components.HamsterCard
 import com.esba.appdeservicio.HamsterCare.presentation.viewmodels.HamstersViewModel
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Alignment
+import androidx.compose.runtime.Composable
+
 
 @Composable
 fun HamstersScreen(viewModel: HamstersViewModel) {
@@ -15,11 +20,21 @@ fun HamstersScreen(viewModel: HamstersViewModel) {
 
     when {
         state.isLoading -> {
-            CircularProgressIndicator(modifier = Modifier)
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator()
+            }
         }
 
         state.error != null -> {
-            Text(text = state.error ?: "Error")
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(text = state.error ?: "Error")
+            }
         }
 
         else -> {
@@ -31,4 +46,5 @@ fun HamstersScreen(viewModel: HamstersViewModel) {
         }
     }
 }
+
 

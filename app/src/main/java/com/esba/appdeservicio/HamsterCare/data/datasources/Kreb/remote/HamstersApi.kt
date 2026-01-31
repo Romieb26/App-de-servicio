@@ -7,11 +7,10 @@ import retrofit2.http.Headers
 import retrofit2.http.Query
 
 interface HamstersApi {
-     @Headers(
-        "X-Api-Key: ${Constants.API_KEY}"
-    )
-    @GET("v1/animals")
-    suspend fun getHamsters(
-        @Query("name") name: String = "hamster"
-    ): List<HamstersResponse>
+
+     @GET("v1/animals")
+     suspend fun getHamsters(
+         @Query("name") name: String = "hamster"
+     ): List<HamstersResponse>
+
 }
