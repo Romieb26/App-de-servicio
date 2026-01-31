@@ -22,21 +22,37 @@ class HamstersViewModel(
 
     private fun loadHamsters() {
         viewModelScope.launch {
-            _uiState.value = HamstersUiState(isLoading = true)
+            _uiState.value = _uiState.value.copy(
+                isLoading = true,
+                error = null
+            )
+
             try {
-                val hamsters = listOf(
-                    Hamster(
-                        name = "Hamster test",
-                        diet = "Seeds",
-                        habitat = "Cage",
-                        lifespan = "2 years",
-                        image = ""
-                    )
+                val hamsters = getHamstersUseCase() // 🔥 API REAL
+
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    hamsters = hamsters
                 )
-                _uiState.value = HamstersUiState(hamsters = hamsters)
+
             } catch (e: Exception) {
-                _uiState.value = HamstersUiState(error = e.message)
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    error = e.localizedMessage ?: "Error al cargar hamsters"
+                )
             }
         }
+    }
+
+    fun onHamsterClick(hamster: Hamster) {
+        _uiState.value = _uiState.value.copy(
+            selectedHamster = hamster
+        )
+    }
+
+    fun onBack() {
+        _uiState.value = _uiState.value.copy(
+            selectedHamster = null
+        )
     }
 }
